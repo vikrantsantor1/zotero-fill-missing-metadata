@@ -1,0 +1,15 @@
+pref("extensions.fillmetadata.background", false);
+pref("extensions.fillmetadata.backgroundMinutes", 60);
+pref("extensions.fillmetadata.backgroundPaused", false);
+pref("extensions.fillmetadata.email", "");
+pref("extensions.fillmetadata.s2key", "");
+pref("extensions.fillmetadata.openalexKey", "");
+pref("extensions.fillmetadata.springerKey", "");
+pref("extensions.fillmetadata.source.pdf", true);
+pref("extensions.fillmetadata.source.crossref", true);
+pref("extensions.fillmetadata.source.openalex", true);
+pref("extensions.fillmetadata.source.semanticscholar", true);
+pref("extensions.fillmetadata.source.europepmc", false);
+pref("extensions.fillmetadata.source.openaire", true);
+pref("extensions.fillmetadata.source.springer", true);
+pref("extensions.fillmetadata.source.datacite", true);

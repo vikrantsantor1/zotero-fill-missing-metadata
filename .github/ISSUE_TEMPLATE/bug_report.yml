@@ -1,0 +1,23 @@
+name: Bug or wrong value
+description: Something does not work, or a filled value is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not paste API keys, your e-mail address or private library data.**"
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to repeat it
+      description: For a wrong value, give the DOI, the field and the source shown.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Plugin version, Zotero version, operating system
+    validations:
+      required: true

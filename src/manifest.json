@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "Fill Missing Metadata",
+  "version": "2.5.1",
+  "description": "Shows what your library is missing and fills abstracts, DOIs, titles, authors and more from your PDFs and open databases. Never overwrites.",
+  "applications": {
+    "zotero": {
+      "id": "fill-missing-metadata@opensource",
+      "update_url": "https://updates.invalid/fill-missing-metadata.json",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.*"
+    }
+  }
+}

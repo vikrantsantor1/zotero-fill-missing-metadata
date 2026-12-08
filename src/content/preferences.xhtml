@@ -1,0 +1,27 @@
+<vbox xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul" xmlns:html="http://www.w3.org/1999/xhtml">
+	<groupbox>
+		<label><html:h2>Your details (all optional, stored only on this computer)</html:h2></label>
+		<label>E-mail: sent to Crossref only, which then allows faster requests</label>
+		<html:input type="email" preference="extensions.fillmetadata.email" style="max-width: 28em"/>
+		<label>Semantic Scholar API key (free). Without it, Semantic Scholar is skipped</label>
+		<html:input type="password" preference="extensions.fillmetadata.s2key" style="max-width: 28em"/>
+		<label>OpenAlex API key (free). Without it you share a small daily allowance. OpenAlex no longer uses e-mail</label>
+		<html:input type="password" preference="extensions.fillmetadata.openalexKey" style="max-width: 28em"/>
+		<label>Springer Nature Meta API key (free, 500 requests a day). Without it, Springer is skipped</label>
+		<html:input type="password" preference="extensions.fillmetadata.springerKey" style="max-width: 28em"/>
+		<description>Keys are saved as plain text in Zotero's settings file (prefs.js).</description>
+		<hbox><button label="Test sources" oncommand="Zotero.FillMissingMetadata.testSources().then(t => { document.getElementById('fillmeta-test').textContent = t; })"/></hbox>
+		<description id="fillmeta-test" style="white-space: pre-line"></description>
+	</groupbox>
+	<groupbox>
+		<label><html:h2>Where to look</html:h2></label>
+		<checkbox label="My own PDFs (abstracts; nothing leaves this computer)" preference="extensions.fillmetadata.source.pdf" native="true"/>
+		<checkbox label="Crossref" preference="extensions.fillmetadata.source.crossref" native="true"/>
+		<checkbox label="OpenAlex" preference="extensions.fillmetadata.source.openalex" native="true"/>
+		<checkbox label="Semantic Scholar" preference="extensions.fillmetadata.source.semanticscholar" native="true"/>
+		<checkbox label="OpenAIRE (institutional repositories; abstracts)" preference="extensions.fillmetadata.source.openaire" native="true"/>
+		<checkbox label="Europe PMC (medicine and biology; slow)" preference="extensions.fillmetadata.source.europepmc" native="true"/>
+		<checkbox label="Springer Nature" preference="extensions.fillmetadata.source.springer" native="true"/>
+		<checkbox label="DataCite" preference="extensions.fillmetadata.source.datacite" native="true"/>
+	</groupbox>
+</vbox>

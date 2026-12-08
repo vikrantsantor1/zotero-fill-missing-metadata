@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" windowtype="fill-missing-metadata">
+<head>
+	<title>Fill Missing Metadata</title>
+	<style>
+		:root { color-scheme: light dark; }
+		[hidden] { display: none !important; } /* .row would otherwise show it */
+		body { font: message-box; margin: 0; padding: 14px; background: Canvas; color: CanvasText; display: flex; flex-direction: column; gap: 10px; height: calc(100vh - 28px); }
+		.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+		table { border-collapse: collapse; width: 100%; }
+		th, td { text-align: left; padding: 3px 8px; border-bottom: 1px solid color-mix(in srgb, CanvasText 14%, transparent); vertical-align: top; }
+		td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+		.scroll { overflow: auto; flex: 1; min-height: 90px; border: 1px solid color-mix(in srgb, CanvasText 20%, transparent); border-radius: 6px; }
+		#missing { width: auto; align-self: flex-start; }
+		#missing th, #missing td { padding: 0 14px; vertical-align: middle; }
+		#missing input { margin-block: 1px; }
+		#scope { border: 0; margin: 0; padding: 0; }
+		.muted { opacity: .7; }
+		progress { flex: 1; }
+		#notes { white-space: pre-line; }
+	</style>
+	<script src="chrome://zotero/content/include.js"></script>
+	<script src="window.js"></script>
+</head>
+<body>
+	<div class="row">
+		<!-- radio buttons: a <select> in this kind of window draws its list as loose text instead of a menu -->
+		<fieldset id="scope" class="row">
+			<span>Look at</span>
+			<label><input type="radio" name="scope" value="library"/> Whole library</label>
+			<label><input type="radio" name="scope" value="collection"/> Current collection or search</label>
+			<label><input type="radio" name="scope" value="selected"/> Selected items</label>
+		</fieldset>
+		<span style="flex:1"></span>
+		<button id="report-csv">Save report…</button>
+		<button id="settings">Settings…</button>
+	</div>
+	<div id="summary" class="muted"></div>
+	<table id="missing">
+		<thead><tr><th><input type="checkbox" id="all-fields" title="All fields"/> Fill</th><th class="n">Missing</th><th class="n">Can be looked up</th></tr></thead>
+		<tbody id="counts"></tbody>
+	</table>
+	<div class="row" id="suspect-row" hidden="hidden">
+		<span id="suspect-text"></span>
+		<button id="tag-suspects">Tag them abstract-suspect</button>
+	</div>
+	<div class="row" id="nopdf-row" hidden="hidden">
+		<span id="nopdf-text"></span>
+		<button id="nopdf">Select them in Zotero</button>
+	</div>
+	<div class="row">
+		<button id="find">Find missing values</button>
+		<button id="stop" disabled="disabled">Stop</button>
+		<button id="fulltext" disabled="disabled">Find full text…</button>
+	</div>
+	<div class="row">
+		<label class="muted"><input type="checkbox" id="web"/> Also read the linked web pages (slow)</label>
+		<label class="muted"><input type="checkbox" id="again"/> Ask again about values not found last time</label>
+	</div>
+	<div class="row">
+		<label><input type="checkbox" id="background"/> Keep filling in the background while Zotero is open (no preview)</label>
+		<button id="background-pause">Pause</button>
+		<button id="background-stop">Stop</button>
+	</div>
+	<div class="row">
+		<label class="muted"><input type="checkbox" id="background-again"/> When starting, search again for PDFs already searched</label>
+	</div>
+	<div id="background-status" class="muted"></div>
+	<div class="row"><progress id="bar" max="1" value="0"></progress></div>
+	<div id="status"></div>
+	<div id="notes" class="muted"></div>
+	<div class="scroll">
+		<table>
+			<thead><tr><th><input type="checkbox" id="all-rows" checked="checked" title="All values"/></th><th>Item</th><th>Field</th><th>Value found</th><th>From</th></tr></thead>
+			<tbody id="rows"></tbody>
+		</table>
+	</div>
+	<div class="row">
+		<button id="write" disabled="disabled">Write ticked values</button>
+		<button id="preview-csv" disabled="disabled">Save list…</button>
+		<span class="muted">Only empty fields are written.</span>
+		<span style="flex:1"></span>
+		<button id="undo">Undo last run</button>
+	</div>
+</body>
+</html>

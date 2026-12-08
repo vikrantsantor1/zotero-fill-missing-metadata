@@ -1,0 +1,12 @@
+name: Idea or new source
+description: Suggest an improvement or a database to add
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What would you like, and what problem does it solve?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: For a new source, a link to its API documentation and terms
